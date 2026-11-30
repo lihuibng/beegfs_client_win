@@ -1,7 +1,10 @@
 ---
 name: Bug report
 about: Report a correctness or behavior problem
+title: ''
 labels: bug
+assignees: ''
+
 ---
 
 **Do not report security vulnerabilities here.** See SECURITY.md.
