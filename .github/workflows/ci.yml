@@ -1,0 +1,27 @@
+name: windows-ci
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset windows-tests -DBEEGFS_BUILD_WINFSP=OFF
+      - name: Build
+        run: cmake --build --preset windows-tests
+      - name: Test
+        run: ctest --preset windows-tests --output-on-failure
+
+  release-build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset windows-msvc-release -DBEEGFS_BUILD_WINFSP=OFF
+      - name: Build
+        run: cmake --build --preset windows-msvc-release

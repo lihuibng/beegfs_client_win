@@ -1,0 +1,65 @@
+# Build output
+build/
+out/
+dist/
+runtime/
+3rd/
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.DotSettings*
+
+# Local agent/tooling state (never publish)
+state/
+logs/
+.claude/
+A4-REPORT.txt
+
+# Generated / binary artifacts
+*.exe
+*.obj
+*.dll
+*.sys
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.zip
+*.log
+*.dump
+*.dmp
+*.trace
+*.etl
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+*.kdb
+*.jks
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Private / local configuration
+*.local
+identity.conf
+.env
+.env.*
+credentials*
+secrets*
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store

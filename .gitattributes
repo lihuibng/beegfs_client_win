@@ -1,0 +1,24 @@
+* text=auto eol=lf
+
+# Windows scripts and project files keep CRLF.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+*.sln   text eol=crlf
+*.vcxproj text eol=crlf
+*.vcxproj.filters text eol=crlf
+
+# Patches must apply byte-exactly.
+*.patch text eol=lf
+
+# Binaries
+*.zip   binary
+*.exe   binary
+*.dll   binary
+*.sys   binary
+*.lib   binary
+*.pdb   binary
+*.obj   binary
+*.cer   binary
+*.png   binary
+*.ico   binary

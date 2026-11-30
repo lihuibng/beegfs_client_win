@@ -1,0 +1,9 @@
+{
+  "exe": "out\\build\\tests\\Debug\\fs_semantics.exe",
+  "suite": "all",
+  "seed": 1,
+  "stress_seconds": 3,
+  "ntfs_root": "C:\\fs_test\\ntfs",
+  "beegfs_root": "X:\\fs_test\\beegfs",
+  "out_dir": "build\\semantics"
+}

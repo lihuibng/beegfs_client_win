@@ -1,0 +1,42 @@
+﻿diff --git a/3rd/winfsp/src/sys/file.c b/build/winfsp-src/src/sys/file.c
+index 0bdc6ba..4314f41 100644
+--- a/3rd/winfsp/src/sys/file.c
++++ b/build/winfsp-src/src/sys/file.c
+@@ -2391,10 +2391,33 @@ VOID FspFileNodeInvalidateCachesAndNotifyChangeByName(PDEVICE_OBJECT FsvolDevice
+ 
+         if (0 != FileNode->NonPaged->SectionObjectPointers.DataSectionObject)
+         {
+-            IO_STATUS_BLOCK IoStatus;
+-            FspCcFlushCache(&FileNode->NonPaged->SectionObjectPointers, 0, 0, &IoStatus);
+-            if (NT_SUCCESS(IoStatus.Status))
+-                CcPurgeCacheSection(&FileNode->NonPaged->SectionObjectPointers, 0, 0, FALSE);
++            /*
++             * BeeGFS patch: use CcCoherencyFlushAndPurgeCache so that memory-mapped views of an
++             * open file are invalidated too. CcPurgeCacheSection alone leaves mapped pages in
++             * place, which keeps cross-client mmap reads stale after an invalidation notify.
++             * A NULL FileOffset requests the whole file (Length is then ignored);
++             * FspFileNodeFlushAndPurgeCache cannot express that, so call the DDI directly.
++             * The FileNode exclusive (Full) is held above, as the DDI requires.
++             */
++            if (0 != FspMvCcCoherencyFlushAndPurgeCache)
++            {
++                IO_STATUS_BLOCK IoStatus = { STATUS_SUCCESS };
++                try
++                {
++                    FspMvCcCoherencyFlushAndPurgeCache(
++                        &FileNode->NonPaged->SectionObjectPointers, 0, 0, &IoStatus, 0);
++                }
++                except (EXCEPTION_EXECUTE_HANDLER)
++                {
++                }
++            }
++            else
++            {
++                IO_STATUS_BLOCK IoStatus;
++                FspCcFlushCache(&FileNode->NonPaged->SectionObjectPointers, 0, 0, &IoStatus);
++                if (NT_SUCCESS(IoStatus.Status))
++                    CcPurgeCacheSection(&FileNode->NonPaged->SectionObjectPointers, 0, 0, FALSE);
++            }
+         }
+ 
+         FspFileNodeInvalidateFileInfo(FileNode);

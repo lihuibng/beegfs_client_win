@@ -1,0 +1,13 @@
+# BeeGFS Windows identity map (sample).
+# Copy to "identity.conf" next to beegfs_mount.exe, or point BEEGFS_IDENTITY_FILE at it.
+# One rule per line: <account> = <beeGFS-uid>:<beeGFS-gid>:<rw|ro>
+# <account> is a Windows SID (S-1-5-...), a user name, DOMAIN\user, or "*" (fallback).
+# Rules are matched case-insensitively; a SID match wins over a name match.
+# Without this file the mount keeps the legacy uid/gid 0 read-write behavior.
+#
+# Example: admins map to root; example-user may write; example-ro is read-only;
+# everyone else is read-only as nobody (65534).
+EXAMPLE_ADMIN  = 0:0:rw
+example-user   = 1001:1001:rw
+example-ro     = 1002:1002:ro
+*             = 65534:65534:ro

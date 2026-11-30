@@ -1,0 +1,41 @@
+NOTICE
+
+BeeGFS Windows client (WinFsp)
+Copyright (C) 2026 BeeGFS WinFsp Contributors
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License as published by the Free Software Foundation, version 3 only
+(AGPL-3.0-only). See the LICENSE file. There is no warranty, to the extent permitted by law.
+
+This project is an independent, clean-room implementation of a Windows client for the BeeGFS
+file system. It contains no copied BeeGFS or WinFsp source code in src/, include/, or tools/.
+
+Third-party components and their licenses
+=========================================
+
+BeeGFS 8.4.x (protocol reference and server)
+  License: BeeGFS License Agreement (Fraunhofer ITWM / ThinkParQ)
+  Used as: wire-protocol reference only. No source is copied into this repository.
+  https://www.beegfs.io/docs/BeeGFS_License_Agreement.txt
+
+WinFsp 2.2
+  License: GPLv3 with a FLOSS exception; commercial licenses are available separately.
+  Used as: linked user-mode DLL + Native API headers. The kernel driver is not redistributed
+  here. docs/winfsp-cache-purge.patch is a modification of WinFsp's src/sys/file.c; that patch
+  is and remains licensed under WinFsp's own terms (GPLv3 with the FLOSS exception) and is not
+  relicensed under the AGPL. GPLv3 and AGPLv3 are compatible: GPLv3 section 13 permits
+  combining GPLv3-covered code with AGPLv3-covered code into a combined work governed by the
+  AGPLv3.
+  https://github.com/winfsp/winfsp
+
+GoogleTest (test-only, fetched at build time)
+  License: BSD 3-Clause
+  https://github.com/google/googletest
+
+Microsoft Visual C++ runtime and the Windows SDK headers are used under their own license
+terms and are not redistributed by this repository.
+
+No third-party binaries (including WinFsp DLL/SYS and the Microsoft runtime) are committed to
+this repository. If release packaging bundles them, the distributor must satisfy the WinFsp
+GPLv3 obligations and the AGPL network-source requirement for the combined work. Obtain legal
+review before publishing binaries.
